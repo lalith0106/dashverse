@@ -24,7 +24,7 @@ npm install -g pnpm@11
 
 | Layer        | Choice                                      |
 | ------------ | ------------------------------------------- |
-| Runtime      | Node.js ≥ 20                                |
+| Runtime      | Node.js ≥ 22                                |
 | Package mgr  | pnpm 11.3.0                                 |
 | Framework    | Next.js 14 (App Router, TypeScript)         |
 | Styling      | Tailwind CSS 3                              |
