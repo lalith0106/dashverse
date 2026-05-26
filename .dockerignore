@@ -1,0 +1,25 @@
+.git
+.gitignore
+.github
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+data
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.eslintrc.json
+.prettierrc.json
+.prettierignore
+vitest.config.ts
+README.md
+docs
+# Tests aren't needed at runtime — but Next.js still resolves them at build time
+# via vitest configs only, not the build. We exclude only the data dir, not tests,
+# so that `pnpm build` still has everything it imports.
