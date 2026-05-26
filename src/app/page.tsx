@@ -1,3 +1,5 @@
+import { UploadCard } from "@/components/UploadCard";
+
 export default function Home() {
   return (
     <main className="min-h-screen flex items-center justify-center p-8 bg-white dark:bg-neutral-950">
@@ -12,11 +14,7 @@ export default function Home() {
           Drop a spreadsheet, get a clean public URL you can paste in Slack. No
           accounts, no SQL, no chart config.
         </p>
-        <div className="pt-4">
-          <span className="inline-block text-sm text-neutral-500 dark:text-neutral-400 border border-dashed border-neutral-300 dark:border-neutral-700 rounded-lg px-4 py-3">
-            Upload coming next slice — repo scaffold is live.
-          </span>
-        </div>
+        <UploadCard />
       </div>
     </main>
   );

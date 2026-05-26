@@ -75,8 +75,25 @@ docs/
 Tests live next to the code they test (`foo.ts` ↔ `foo.test.ts`). Keeps the
 import path short and the file pair obvious.
 
-## What's next
+## MVP slice (GUD-5)
 
-This repo currently ships a branded landing page and the schema-inference
-core. The MVP slice (drag-and-drop CSV → SQLite → public dashboard URL)
-lives on the next issue.
+The end-to-end flow is live:
+
+1. Drop a CSV on `/` (or click the drop zone).
+2. The CSV is parsed (PapaParse), types are inferred (`infer-schema.ts`),
+   and the dashboard is persisted to SQLite (`better-sqlite3`) at
+   `data/dashverse.db` (path configurable via `DASHVERSE_DATA_DIR`).
+3. You're redirected to `/d/<slug>` — a server-rendered, shareable page
+   with an auto-laid-out chart (line if a date column exists, otherwise
+   bar by the first category column) plus a data preview table that
+   shows each column's inferred type.
+
+No auth, no accounts — the slug is the share token. Max upload size is
+5 MB.
+
+API for scripts:
+
+```bash
+curl -F "file=@sales.csv" http://localhost:3000/api/dashboards
+# {"id":"abc1234567","url":"/d/abc1234567"}
+```
